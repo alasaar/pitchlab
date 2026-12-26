@@ -1,0 +1,10 @@
+node_modules
+.next
+.git
+cache
+db/*.db
+db/*.db-journal
+*.log
+.env.local
+.DS_Store
+tsconfig.tsbuildinfo

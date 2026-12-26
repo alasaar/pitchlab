@@ -1,0 +1,169 @@
+/* ------------------------------------------------------------------ */
+/* Printable session report                                            */
+/* Dark document card on screen; clean white/black paper in print.     */
+/* ------------------------------------------------------------------ */
+
+.report-doc {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  color: var(--foreground);
+}
+
+.rp-muted {
+  color: var(--muted-foreground);
+}
+
+.rp-label {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+.rp-cell {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+}
+
+.rp-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.rp-divider {
+  border-top: 1px solid var(--border);
+}
+
+.rp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.rp-table th {
+  text-align: left;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.rp-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.rp-table tr:last-child td {
+  border-bottom: none;
+}
+
+.rp-bar-track {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.rp-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--fill, #a3e635);
+}
+
+.rp-callout {
+  border: 1px solid rgba(163, 230, 53, 0.3);
+  background: rgba(163, 230, 53, 0.05);
+  border-radius: 0.75rem;
+}
+
+.rp-chip {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* ------------------------------------------------------------------ */
+/* Print                                                               */
+/* ------------------------------------------------------------------ */
+
+@media print {
+  :root {
+    --background: #ffffff;
+    --foreground: #111111;
+    --card: #ffffff;
+    --card-foreground: #111111;
+    --muted-foreground: #444444;
+    --border: #d4d4d8;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+
+  main {
+    padding: 0 !important;
+  }
+
+  .report-shell {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+
+  .report-doc {
+    background: #ffffff !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    color: #111111 !important;
+  }
+
+  .report-doc .rp-muted,
+  .report-doc .rp-label,
+  .report-doc .rp-table th,
+  .report-doc h1,
+  .report-doc h2,
+  .report-doc h3,
+  .report-doc p,
+  .report-doc span,
+  .report-doc td,
+  .report-doc li,
+  .report-doc .rp-num {
+    color: #111111 !important;
+  }
+
+  .report-doc .rp-muted,
+  .report-doc .rp-label,
+  .report-doc .rp-table th {
+    color: #444444 !important;
+  }
+
+  .report-doc .rp-cell,
+  .report-doc .rp-callout {
+    background: #ffffff !important;
+    border-color: #d4d4d8 !important;
+  }
+
+  .report-doc .rp-table th,
+  .report-doc .rp-table td,
+  .report-doc .rp-divider {
+    border-color: #d4d4d8 !important;
+  }
+
+  .report-doc .rp-bar-track {
+    background: #e4e4e7 !important;
+  }
+
+  @page {
+    margin: 14mm;
+  }
+}

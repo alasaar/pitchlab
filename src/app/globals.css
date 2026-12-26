@@ -1,0 +1,212 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* ------------------------------------------------------------------ */
+/* PitchLab 3 — dark stadium-night theme (dark-only)                    */
+/* ------------------------------------------------------------------ */
+
+:root {
+  --background: #05060a;
+  --foreground: #f5f7fa;
+
+  --card: #0b0d14;
+  --card-foreground: #f5f7fa;
+
+  --popover: #0d1018;
+  --popover-foreground: #f5f7fa;
+
+  --primary: #a3e635;
+  --primary-foreground: #05060a;
+
+  --secondary: #38bdf8;
+  --secondary-foreground: #04121c;
+
+  --muted: #12141d;
+  --muted-foreground: #8b93a7;
+
+  --accent: rgba(255, 255, 255, 0.06);
+  --accent-foreground: #f5f7fa;
+
+  --danger: #f43f5e;
+  --danger-foreground: #ffe9ec;
+
+  --warn: #fbbf24;
+  --warn-foreground: #1f1602;
+
+  --success: #34d399;
+  --success-foreground: #03251a;
+
+  --border: rgba(255, 255, 255, 0.08);
+  --input: rgba(255, 255, 255, 0.1);
+  --ring: rgba(163, 230, 53, 0.45);
+
+  --radius: 0.75rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-danger: var(--danger);
+  --color-danger-foreground: var(--danger-foreground);
+  --color-warn: var(--warn);
+  --color-warn-foreground: var(--warn-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --color-chart-1: #a3e635;
+  --color-chart-2: #38bdf8;
+  --color-chart-3: #fbbf24;
+  --color-chart-4: #f43f5e;
+  --color-chart-5: #8b93a7;
+
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+}
+
+@keyframes accordion-down {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+    outline-color: var(--border);
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: rgba(163, 230, 53, 0.28);
+    color: #f5f7fa;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Scrollbars — thin, dark                                             */
+/* ------------------------------------------------------------------ */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.14) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* ------------------------------------------------------------------ */
+/* Custom utilities                                                    */
+/* ------------------------------------------------------------------ */
+
+/** Subtle glass panel used for floating chrome (topbars, chips, HUD). */
+@utility glass {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/** Lime glow for primary CTAs. */
+@utility glow-lime {
+  box-shadow:
+    0 0 24px rgba(163, 230, 53, 0.25),
+    0 0 0 1px rgba(163, 230, 53, 0.18);
+}
+
+/** Uppercase, wide-tracked, 11px muted label. */
+@utility micro {
+  font-size: 11px;
+  line-height: 1.1;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+/** Faint pitch-line background pattern (inline SVG). */
+@utility pitch-grid {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='440' height='276' viewBox='0 0 440 276'%3E%3Cg fill='none' stroke='rgba(255,255,255,0.055)' stroke-width='1.2'%3E%3Crect x='6' y='6' width='428' height='264' rx='12'/%3E%3Cline x1='220' y1='6' x2='220' y2='270'/%3E%3Ccircle cx='220' cy='138' r='54'/%3E%3C/g%3E%3Cg fill='rgba(255,255,255,0.055)'%3E%3Ccircle cx='220' cy='138' r='3'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 440px 276px;
+}
+
+/** Mono, tabular numerals for metric numbers. */
+@utility tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+/** Radial lime glow backdrop (used sparingly on heroes). */
+@utility hero-glow {
+  background:
+    radial-gradient(600px 320px at 18% 0%, rgba(163, 230, 53, 0.12), transparent 62%),
+    radial-gradient(520px 300px at 85% 8%, rgba(56, 189, 248, 0.07), transparent 60%);
+}
+
+/** Hide scrollbar but keep scroll (small horizontal strips). */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}

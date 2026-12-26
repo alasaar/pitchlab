@@ -1,0 +1,106 @@
+// PitchLab 3 — Prisma schema (SQLite)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Athlete {
+  id           String    @id @default(cuid())
+  name         String
+  dominantFoot String    @default("right") // right | left
+  heightCm     Float?    // used for metric calibration
+  avatarSeed   String    @default("pl")
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  sessions     Session[]
+  clips        Clip[]
+}
+
+model Session {
+  id           String      @id @default(cuid())
+  athleteId    String?
+  athlete      Athlete?    @relation(fields: [athleteId], references: [id], onDelete: SetNull)
+  title        String      @default("Training Session")
+  focus        String      @default("")
+  engine       String      @default("mediapipe-full")
+  overall      Int?
+  consistency  Int?
+  ballBestKmh  Float?
+  oneThing     String?
+  attrs        Json? // {PACE,POWER,TECHNIQUE,BALANCE,AGILITY}
+  notes        String      @default("")
+  createdAt    DateTime    @default(now())
+  clips        Clip[]
+}
+
+model Clip {
+  id        String     @id @default(cuid())
+  sessionId String?
+  session   Session?   @relation(fields: [sessionId], references: [id], onDelete: SetNull)
+  athleteId String?
+  athlete   Athlete?   @relation(fields: [athleteId], references: [id], onDelete: SetNull)
+  name      String
+  thumb     String     @default("") // small dataURL poster
+  durSec    Float      @default(0)
+  fps       Float      @default(30)
+  width     Int        @default(0)
+  height    Int        @default(0)
+  favorite  Boolean    @default(false)
+  tags      String     @default("") // csv
+  source    String     @default("upload") // upload | live | example
+  createdAt DateTime   @default(now())
+  analysis  Analysis?
+
+  @@index([sessionId])
+  @@index([athleteId])
+}
+
+model Analysis {
+  id             String   @id @default(cuid())
+  clipId         String   @unique
+  clip           Clip     @relation(fields: [clipId], references: [id], onDelete: Cascade)
+  engine         String   @default("mediapipe-full")
+  kicker         String   @default("right") // right | left
+  contactFrame   Int      @default(0)
+  contactSrc     String   @default("foot-speed") // ball | foot-speed | engine
+  phaseBounds    Json? // {approach:[a,b],plant:[a,b],backswing:[a,b],contact:[a,b],follow:[a,b]}
+  metrics        Json? // cue array: {id,name,unit,value,score,verdict,cue_en,cue_ar}
+  biomechScore   Int?
+  score          Int?
+  ball           Json? // {speed_kmh,launch_deg,est}
+  attrs          Json? // FIFA-style attributes
+  vision         Json? // engine-provided narration/review (optional)
+  keypoints      Json? // normalized 2D landmarks series (downsampled)
+  worldKeypoints Json? // world landmarks series (downsampled)
+  createdAt      DateTime @default(now())
+
+  @@index([clipId])
+}
+
+model Play {
+  id        String   @id @default(cuid())
+  name      String
+  formation String   @default("4-3-3")
+  items     Json // players + ball + arrows
+  createdAt DateTime @default(now())
+}
+
+model Achievement {
+  id         String   @id @default(cuid())
+  key        String   @unique
+  meta       Json?
+  unlockedAt DateTime @default(now())
+}
+
+model DrillLog {
+  id        String   @id @default(cuid())
+  drillKey  String
+  date      DateTime @default(now())
+
+  @@unique([drillKey, date])
+}
